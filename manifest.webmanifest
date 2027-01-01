@@ -1,0 +1,20 @@
+{
+  "id": "/Dompet-Arsya/",
+  "name": "Dompet Arsya",
+  "short_name": "Dompet Arsya",
+  "description": "Catatan keuangan keluarga Arsya",
+  "start_url": "/Dompet-Arsya/",
+  "scope": "/Dompet-Arsya/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "icons": [
+    {
+      "src": "/Dompet-Arsya/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
