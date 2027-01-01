@@ -50,3 +50,7 @@ button:active{transform:scale(.975);filter:none}
 @keyframes tab-enter{from{opacity:.86;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .modal{animation:sheet-up .22s cubic-bezier(.2,.75,.25,1) both}
 @media(prefers-reduced-motion:reduce){.tab-transition,.modal,.modal-backdrop{animation:none!important}}
+
+.button-spinner{display:inline-block;width:13px;height:13px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:arsya-spin .65s linear infinite}@keyframes arsya-spin{to{transform:rotate(360deg)}}
+.toast{z-index:100;animation:toast-in .16s ease-out}
+.primary:disabled{opacity:.78;cursor:wait}
