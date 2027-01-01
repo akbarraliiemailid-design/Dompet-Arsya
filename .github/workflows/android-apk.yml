@@ -49,7 +49,9 @@ jobs:
           src = p.read_text()
           src = src.replace(
               "import com.getcapacitor.BridgeActivity;",
-              "import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;\\nimport android.view.View;"
+              """import com.getcapacitor.BridgeActivity;
+          import android.os.Bundle;
+          import android.view.View;"""
           )
           src = src.replace(
               "public class MainActivity extends BridgeActivity {}",
