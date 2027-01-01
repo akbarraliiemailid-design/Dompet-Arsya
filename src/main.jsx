@@ -6,7 +6,7 @@ import './style.css';
 
 const supabase = createClient('https://piwipozugmttkpofdoxl.supabase.co', 'sb_publishable_qOHl64qXpfsrN9q-yim_9A_R1ifx8ve');
 const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => {const d=new Date();const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,'0');const day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`};
 const monthKey = today().slice(0,7);
 
 function App(){
