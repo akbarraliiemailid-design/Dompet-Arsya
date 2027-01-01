@@ -12,6 +12,7 @@ const monthKey = today().slice(0,7);
 function App(){
  const [session,setSession]=useState(null),[profile,setProfile]=useState(null),[household,setHousehold]=useState(null),[members,setMembers]=useState([]),[items,setItems]=useState([]),[tab,setTab]=useState('home'),[busy,setBusy]=useState(false),[authMode,setAuthMode]=useState('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[authError,setAuthError]=useState(''),[invite,setInvite]=useState(''),[showAdd,setShowAdd]=useState(false),[kind,setKind]=useState('expense'),[amount,setAmount]=useState(''),[category,setCategory]=useState('Makan'),[description,setDescription]=useState(''),[date,setDate]=useState(today()),[filterMonth,setFilterMonth]=useState(monthKey),[familyName,setFamilyName]=useState('Keluarga Arsya'),[notice,setNotice]=useState('');
  const user=session?.user;
+ useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),2800);return()=>clearTimeout(timer)},[notice]);
  useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
  useEffect(()=>{if(user) load();else {setProfile(null);setHousehold(null);setItems([])}},[user?.id]);
  async function load(){
