@@ -33,10 +33,20 @@ function App(){
    const [hRes,msRes,txRes]=await Promise.all([
     supabase.from('households').select('*').eq('id',mem.household_id).maybeSingle(),
     supabase.from('household_members').select('id,user_id,display_name').eq('household_id',mem.household_id),
-    supabase.from('transactions').select('*').eq('household_id',mem.household_id).order('transaction_date',{ascending:false}).limit(500)
+    supabase.from('households').select('*').eq('id',mem.household_id).maybeSingle(),
+    supabase.from('household_members').select('id,user_id,display_name').eq('household_id',mem.household_id)
    ]);
-   if(hRes.error)throw hRes.error;if(msRes.error)throw msRes.error;if(txRes.error)throw txRes.error;
-   setHousehold(hRes.data);setMembers(msRes.data||[]);setItems(txRes.data||[]);
+   if(hRes.error)throw hRes.error;if(msRes.error)throw msRes.error;
+   // Ambil seluruh riwayat dalam halaman 1.000 baris agar tidak terpotong batas query.
+   const allTransactions=[];const pageSize=1000;let from=0;
+   while(true){
+    const {data:page,error:txError}=await supabase.from('transactions').select('*').eq('household_id',mem.household_id).order('transaction_date',{ascending:false}).order('created_at',{ascending:false}).order('id',{ascending:true}).range(from,from+pageSize-1);
+    if(txError)throw txError;
+    allTransactions.push(...(page||[]));
+    if(!page||page.length<pageSize)break;
+    from+=pageSize;
+   }
+   setHousehold(hRes.data);setMembers(msRes.data||[]);setItems(allTransactions);
   }catch(err){setNotice(err.message||'Gagal memuat data keluarga')}
   finally{setBusy(false);setDataReady(true)}
  }
